@@ -7,7 +7,9 @@ description: Use when the user assigns a task, requests a feature, reports a bug
 
 ## Overview
 
-Issue-first workflow: create a GitHub Issue and link it to the user's Project board before writing any code. GitHub Projects auto-workflow handles status changes (In progress on add, Done on close). No manual status updates needed.
+Issue-first workflow: create a GitHub Issue and link it to the user's Project board before writing any code.
+
+**Status note:** Each Project has its own workflow for setting status when items are added. The default may be "TODO", "In progress", or no status depending on the Project configuration. Closing an Issue (via commit or manually) typically moves it to "Done" if the Project workflow is configured. No manual status updates needed in most cases.
 
 **Core principle:** No Issue, no code.
 
@@ -33,10 +35,12 @@ gh project list --owner @me
 Ask: "Which Project for task tracking?" Save choice:
 
 ```bash
-# ~/.claude/skills/github-project-workflow/config
+mkdir -p ~/.claude/skills/github-project-workflow
+cat > ~/.claude/skills/github-project-workflow/config <<'EOF'
 PROJECT_NUMBER=2
 PROJECT_OWNER=@me
 PROJECT_ENABLED=true
+EOF
 ```
 
 On subsequent runs, read config. If `PROJECT_ENABLED=false`, skip Project linking.
@@ -46,6 +50,7 @@ On subsequent runs, read config. If `PROJECT_ENABLED=false`, skip Project linkin
 ### 1. Create Issue (BEFORE code)
 
 ```bash
+# Try creating with label. If label does not exist, create it first.
 gh issue create \
   --title "[Feature] Brief description" \
   --body "$(cat <<'EOF'
@@ -59,7 +64,23 @@ gh issue create \
 - [ ] 标准2
 EOF
 )" \
-  --label "enhancement"
+  --label "enhancement" 2>/dev/null || (
+    gh label create enhancement --color a2eeef 2>/dev/null || true
+    gh issue create \
+      --title "[Feature] Brief description" \
+      --body "$(cat <<'EOF'
+## 实现目标
+一句话说明要做什么
+## 实现内容
+- [ ] 子任务1
+- [ ] 子任务2
+## 验收标准
+- [ ] 标准1
+- [ ] 标准2
+EOF
+      )" \
+      --label "enhancement"
+  )
 ```
 
 **Title format:** `[Phase X] Name` / `[Feature] Name` / `[Bug] Description`
@@ -72,7 +93,7 @@ EOF
 gh project item-add {PROJECT_NUMBER} --owner {PROJECT_OWNER} --url "{issue_url}"
 ```
 
-Status automatically becomes "In progress".
+Status is set according to the Project's configured workflow (commonly "TODO" or "In progress").
 
 ### 3. Implement and Commit
 
