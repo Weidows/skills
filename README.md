@@ -1,6 +1,7 @@
 # Skills
 
 [![skills.sh](https://skills.sh/b/Weidow/skills)](https://skills.sh/Weidow/skills)
+![Skills](https://img.shields.io/badge/skills-1-blue)
 
 Personal skills collection for Claude Code, teaching repeatable workflows and enforcing development conventions.
 
