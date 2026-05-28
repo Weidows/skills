@@ -1,99 +1,51 @@
 # Skills
 
 [![skills.sh](https://skills.sh/b/Weidow/skills)](https://skills.sh/Weidow/skills)
-![Skills](https://img.shields.io/badge/skills-1-blue)
 
-Personal skills collection for Claude Code, teaching repeatable workflows and enforcing development conventions.
+Personal skills collection for Claude Code. Each skill is a self-contained folder with a `SKILL.md` file that teaches Claude a specific workflow, pattern, or rhetorical style.
 
-For the Agent Skills specification, see [agentskills.io](https://agentskills.io).
+## Install
 
-## About This Repository
+```bash
+npx skills add https://github.com/Weidows/skills
+```
 
-This repository contains custom skills tailored for personal development workflows. Each skill is self-contained in its own folder with a `SKILL.md` file containing instructions and metadata that Claude uses.
+## What is this?
 
-Skills here cover:
-- **Project management** - GitHub Project integration and issue-first workflow
-- More to be added...
+Skills are reusable capabilities for AI agents. They provide procedural knowledge that helps Claude accomplish specific tasks more effectively — like enforcing a GitHub Project workflow before writing code, or generating bureaucratic rhetoric that says nothing while sounding profound.
+
+This repository contains my personal skills, tailored for my development habits and sense of humor. Each skill includes:
+
+- `SKILL.md` — Main reference with frontmatter, patterns, and common mistakes
+- `example.md` — Test scenarios with expected and wrong responses (for some skills)
+- `supporting-file.*` — Auxiliary files if needed
 
 ## Skills
 
-| Skill | Description |
-|-------|-------------|
-| [github-project-workflow](./skills/github-project-workflow) | Enforce Issue-first workflow with GitHub Project #2 integration |
+### [github-project-workflow](skills/github-project-workflow)
 
-## Usage
+**Issue-first workflow for GitHub Projects.** Before writing any code, create a GitHub Issue with structured sections (目标, 实现内容, 验收标准), link it to a Project board, and reference the Issue in every commit. GitHub Projects auto-workflow handles status changes; no manual updates needed.
 
-### Claude Code
+在编码前先创建 GitHub Issue 并关联到 Project 看板。Issue 作为任务范围、验收标准和进度的唯一真相来源。提交信息引用 Issue（`Closes #N` 自动关闭），让 GitHub Projects 自动工作流处理状态变更。
 
-Register this repository as a skill source:
+### [gwy-like-bullshit](skills/gwy-like-bullshit)
 
-```bash
-/plugin marketplace add Weidow/skills
-```
+**Deflect questions and avoid direct answers using bureaucratic rhetoric.** Pivot to historical context (乾坤大挪移), dissolve accountability into collective decisions (集体负责 = 无人负责), progressively vague out commitments (稳步推进), play the martyrdom card (卖惨), or pass the buck to unreachable parties (踢皮球).
 
-Then install specific skills via the marketplace, or reference them directly by name during conversations.
+用体制话术绕弯子、踢皮球、打太极。核心原则：说得越多，承诺越少。每句话至少包含三个平行修饰语，让提问者比提问前更困惑。
 
-### Claude API
+## Writing a New Skill
 
-Use skills programmatically via the [Skills API](https://docs.claude.com/en/api/skills-guide).
+See the [official spec](https://agentskills.io) for requirements. Quick checklist:
 
-## Creating a New Skill
-
-Skills are simple to create - just a folder with a `SKILL.md` file containing YAML frontmatter and instructions.
-
-### Directory Structure
-
-```
-skills/
-  your-skill-name/
-    SKILL.md              # Main reference (required)
-    supporting-file.*     # Auxiliary files (optional)
-```
-
-### SKILL.md Template
-
-```markdown
----
-name: your-skill-name
-description: Use when [specific triggering conditions and symptoms]
----
-
-# Skill Name
-
-## Overview
-What is this? Core principle in 1-2 sentences.
-
-## When to Use
-- Applicable scenarios
-- Scenarios to skip
-
-## Core Pattern
-Before/after comparison or step-by-step workflow
-
-## Quick Reference
-Table or bullets for common operations
-
-## Common Mistakes
-What goes wrong and how to fix
-```
-
-### Frontmatter Requirements
-
-The YAML frontmatter requires only two fields:
-
-- **`name`** - A unique identifier (lowercase letters, numbers, hyphens only)
-- **`description`** - Start with `Use when...`, describe triggering conditions (NOT what the skill does)
-
-### Best Practices
-
-- **Description = trigger, not summary** - Write `Use when tests have race conditions` not `Use this skill to fix flaky tests`
-- **Include keywords** - Error messages, symptoms, tool names for searchability
-- **One excellent example beats many mediocre ones** - Don't implement in multiple languages
-- **Keep it concise** - Frequently loaded skills should be under 200 words
-- **Test before deploying** - Use subagents to verify the skill works as intended
+- `name` in frontmatter: lowercase letters, numbers, hyphens only
+- `description`: start with `Use when...`, describe triggering conditions (NOT what the skill does)
+- Include keywords for searchability (error messages, symptoms, tool names)
+- One excellent example beats many mediocre ones
+- Test with subagents before deploying
 
 ## References
 
+- [Agent Skills specification](https://agentskills.io)
 - [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)
 - [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- [Agent Skills specification](https://agentskills.io)
