@@ -1,6 +1,7 @@
 # Skills
 
 [![skills.sh](https://skills.sh/b/Weidow/skills)](https://skills.sh/Weidow/skills)
+![Skills](https://img.shields.io/badge/skills-2-blue)
 
 Personal skills collection for Claude Code. Each skill is a self-contained folder with a `SKILL.md` file that teaches Claude a specific workflow, pattern, or rhetorical style.
 
