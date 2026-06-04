@@ -1,7 +1,7 @@
 # Skills
 
 [![skills.sh](https://skills.sh/b/Weidow/skills)](https://skills.sh/Weidow/skills)
-![Skills](https://img.shields.io/badge/skills-2-blue)
+![Skills](https://img.shields.io/badge/skills-3-blue)
 
 Personal skills collection for Claude Code. Each skill is a self-contained folder with a `SKILL.md` file that teaches Claude a specific workflow, pattern, or rhetorical style.
 
@@ -34,6 +34,12 @@ This repository contains my personal skills, tailored for my development habits 
 **Deflect questions and avoid direct answers using bureaucratic rhetoric.** Pivot to historical context (乾坤大挪移), dissolve accountability into collective decisions (集体负责 = 无人负责), progressively vague out commitments (稳步推进), play the martyrdom card (卖惨), or pass the buck to unreachable parties (踢皮球).
 
 用体制话术绕弯子、踢皮球、打太极。核心原则：说得越多，承诺越少。每句话至少包含三个平行修饰语，让提问者比提问前更困惑。
+
+### [scoop](skills/scoop)
+
+**Command-line package manager for Windows.** Install dev tools without admin prompts, manage multiple versions, and keep software updated through buckets. `apt-get` or `brew` equivalent for Windows.
+
+Windows 下的命令行包管理器，无需管理员权限即可安装软件，支持多版本切换和 bucket 扩展。适用于搭建开发环境、管理便携软件。
 
 ## Writing a New Skill
 
