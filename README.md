@@ -23,23 +23,11 @@ This repository contains my personal skills, tailored for my development habits 
 
 ## Skills
 
-### [github-project-workflow](skills/github-project-workflow)
-
-**Issue-first workflow for GitHub Projects.** Before writing any code, create a GitHub Issue with structured sections (目标, 实现内容, 验收标准), link it to a Project board, and reference the Issue in every commit. GitHub Projects auto-workflow handles status changes; no manual updates needed.
-
-在编码前先创建 GitHub Issue 并关联到 Project 看板。Issue 作为任务范围、验收标准和进度的唯一真相来源。提交信息引用 Issue（`Closes #N` 自动关闭），让 GitHub Projects 自动工作流处理状态变更。
-
-### [gwy-like-bullshit](skills/gwy-like-bullshit)
-
-**Deflect questions and avoid direct answers using bureaucratic rhetoric.** Pivot to historical context (乾坤大挪移), dissolve accountability into collective decisions (集体负责 = 无人负责), progressively vague out commitments (稳步推进), play the martyrdom card (卖惨), or pass the buck to unreachable parties (踢皮球).
-
-用体制话术绕弯子、踢皮球、打太极。核心原则：说得越多，承诺越少。每句话至少包含三个平行修饰语，让提问者比提问前更困惑。
-
-### [scoop-management](skills/scoop-management)
-
-**Command-line package manager for Windows.** Install dev tools without admin prompts, manage multiple versions, and keep software updated through buckets. `apt-get` or `brew` equivalent for Windows.
-
-Windows 下的命令行包管理器，无需管理员权限即可安装软件，支持多版本切换和 bucket 扩展。适用于搭建开发环境、管理便携软件。
+| Skill | Description |
+|-------|-------------|
+| [github-project-workflow](skills/github-project-workflow) | Issue-first workflow for GitHub Projects. Create Issue before writing code, link to Project board, reference in commits. 编码前先创建 GitHub Issue 并关联到 Project 看板，用 Issue 跟踪任务范围和验收标准。 |
+| [gwy-like-bullshit](skills/gwy-like-bullshit) | Deflect questions with bureaucratic rhetoric. Pivot, collective shield, progressive vagueness, martyrdom, buck pass. 用体制话术绕弯子、踢皮球、打太极，说得越多承诺越少。 |
+| [scoop-management](skills/scoop-management) | Command-line package manager for Windows. Install dev tools without admin prompts, manage versions via buckets. Windows 命令行包管理器，无需管理员权限，支持多版本切换和 bucket 扩展。 |
 
 ## Writing a New Skill
 
