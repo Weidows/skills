@@ -1,5 +1,5 @@
 ---
-name: scoop
+name: scoop-management
 description: Use when installing or managing software on Windows, setting up a development environment, or needing portable app installations without admin privileges
 ---
 

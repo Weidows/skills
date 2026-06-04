@@ -35,7 +35,7 @@ This repository contains my personal skills, tailored for my development habits 
 
 用体制话术绕弯子、踢皮球、打太极。核心原则：说得越多，承诺越少。每句话至少包含三个平行修饰语，让提问者比提问前更困惑。
 
-### [scoop](skills/scoop)
+### [scoop-management](skills/scoop-management)
 
 **Command-line package manager for Windows.** Install dev tools without admin prompts, manage multiple versions, and keep software updated through buckets. `apt-get` or `brew` equivalent for Windows.
 
