@@ -1,6 +1,6 @@
 ---
 name: github-project-workflow
-description: Use when the user assigns a task, requests a feature, reports a bug, or plans work that should be tracked before implementation begins
+description: Use before implementing any feature, bugfix, or non-trivial change in a git repository with a remote — when the user describes work, requests changes, or assigns tasks that would benefit from Issue tracking
 ---
 
 # GitHub Project Workflow
@@ -26,13 +26,37 @@ Issue-first workflow: create a GitHub Issue and link it to the user's Project bo
 
 ## Setup (First Time Only)
 
+**When no config is found, proactively do the following:**
+
+### 1. Prerequisites check
+
 ```bash
 gh --version          # verify installed
 gh auth status        # verify logged in
+gh repo view --json url  # verify remote
+```
+
+If any check fails, explain the issue and guide the user to fix it.
+
+### 2. Explain the skill to the user
+
+Tell the user what this skill does and ask for consent:
+
+> "I can automatically create GitHub Issues linked to your Project board for task tracking. This means before I write any code, I'll create an Issue first so everything is tracked. Would you like me to set this up?"
+
+If user declines, save `PROJECT_ENABLED=false` and skip Project linking for all future tasks.
+
+### 3. Auto-detect projects
+
+```bash
 gh project list --owner @me
 ```
 
-Ask: "Which Project for task tracking?" Save choice:
+Show the results to the user and ask which project they want to use:
+
+> "I found these GitHub Projects. Which one should I use for task tracking? (enter the number or name, or say 'none' to skip)"
+
+### 4. Save config
 
 ```bash
 mkdir -p ~/.claude/skills/github-project-workflow
@@ -42,8 +66,6 @@ PROJECT_OWNER=@me
 PROJECT_ENABLED=true
 EOF
 ```
-
-On subsequent runs, read config. If `PROJECT_ENABLED=false`, skip Project linking.
 
 ## Workflow
 
