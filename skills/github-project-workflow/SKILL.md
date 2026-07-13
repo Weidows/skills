@@ -1,6 +1,6 @@
 ---
 name: github-project-workflow
-description: Use before implementing any feature, bugfix, or non-trivial change in a git repository with a remote — when the user describes work, requests changes, or assigns tasks that would benefit from Issue tracking
+description: Use whenever the user hands over a coding job — "add X", "fix this bug", "refactor Y", "support Z by next week", "here's the plan for this week" — in a git repo that has a GitHub remote. Invoke this FIRST, before reading code, planning, or editing anything: it opens a GitHub Issue and links it to the user's Project board so the work is tracked, then implementation proceeds against that Issue. Applies to features, bug reports (including production incidents with repro steps), refactors, CLI/API changes, new endpoints or middleware, and multi-item task lists — regardless of whether the user mentions Issues, GitHub, or tracking at all, and even when they sound casual or urgent. The user's standing preference is Issue-first: no Issue, no code. Do not use for: pure questions or explanations, one-line typo/formatting fixes, mechanical lint/format runs, throwaway scripts, repo config/secrets chores, or projects with no git remote.
 ---
 
 # GitHub Project Workflow
